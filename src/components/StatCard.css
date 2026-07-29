@@ -1,0 +1,223 @@
+/* components/StatCard.css */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  min-height: 160px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-md);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  animation: fadeInUp 0.6s ease both;
+}
+
+/* Gradient Top Border */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  opacity: 0.8;
+  transition: all 0.3s ease;
+}
+
+/* Card Glow Effect */
+.card::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(255,255,255,0.03), transparent);
+  pointer-events: none;
+  transition: all 0.5s ease;
+}
+
+.card:hover::after {
+  transform: scale(1.2);
+}
+
+/* Individual Card Colors */
+.card:nth-child(1)::before {
+  background: var(--gradient-success);
+}
+.card:nth-child(1) .card-icon {
+  background: var(--success-gradient);
+  box-shadow: var(--success-glow);
+}
+
+.card:nth-child(2)::before {
+  background: var(--gradient-sunset);
+}
+.card:nth-child(2) .card-icon {
+  background: var(--danger-gradient);
+  box-shadow: var(--danger-glow);
+}
+
+.card:nth-child(3)::before {
+  background: var(--gradient-primary);
+}
+.card:nth-child(3) .card-icon {
+  background: var(--primary-gradient);
+  box-shadow: var(--primary-glow);
+}
+
+.card:nth-child(4)::before {
+  background: var(--gradient-warm);
+}
+.card:nth-child(4) .card-icon {
+  background: var(--warning-gradient);
+  box-shadow: var(--warning-glow);
+}
+
+.card:nth-child(5)::before {
+  background: var(--gradient-twilight);
+}
+.card:nth-child(5) .card-icon {
+  background: var(--secondary-gradient);
+  box-shadow: var(--secondary-glow);
+}
+
+/* Hover States */
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-xl);
+  border-color: transparent;
+}
+
+.card:nth-child(1):hover {
+  box-shadow: 0 16px 40px rgba(34, 197, 94, 0.2);
+  border-color: var(--success);
+}
+
+.card:nth-child(2):hover {
+  box-shadow: 0 16px 40px rgba(239, 68, 68, 0.2);
+  border-color: var(--danger);
+}
+
+.card:nth-child(3):hover {
+  box-shadow: 0 16px 40px rgba(37, 99, 235, 0.2);
+  border-color: var(--primary);
+}
+
+.card:nth-child(4):hover {
+  box-shadow: 0 16px 40px rgba(245, 158, 11, 0.2);
+  border-color: var(--warning);
+}
+
+.card:nth-child(5):hover {
+  box-shadow: 0 16px 40px rgba(139, 92, 246, 0.2);
+  border-color: var(--secondary);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.card-icon {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  color: #fff;
+  font-size: 19px;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.card:hover .card-icon {
+  transform: scale(1.08) rotate(-3deg);
+}
+
+.card-title h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.3px;
+}
+
+.card-body {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.card-body h2 {
+  margin: 0;
+  color: var(--text);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+  letter-spacing: -0.5px;
+}
+
+.card-body p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Dark Mode */
+[data-theme="dark"] .card:nth-child(1):hover {
+  box-shadow: 0 16px 40px rgba(74, 222, 128, 0.15);
+}
+
+[data-theme="dark"] .card:nth-child(2):hover {
+  box-shadow: 0 16px 40px rgba(248, 113, 113, 0.15);
+}
+
+[data-theme="dark"] .card:nth-child(3):hover {
+  box-shadow: 0 16px 40px rgba(96, 165, 250, 0.15);
+}
+
+[data-theme="dark"] .card:nth-child(4):hover {
+  box-shadow: 0 16px 40px rgba(251, 191, 36, 0.15);
+}
+
+[data-theme="dark"] .card:nth-child(5):hover {
+  box-shadow: 0 16px 40px rgba(167, 139, 250, 0.15);
+}
+
+@media (max-width: 1200px) {
+  .card-body h2 {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 768px) {
+  .card {
+    min-height: 140px;
+    padding: 16px 18px;
+  }
+
+  .card-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+  }
+
+  .card-title h3 {
+    font-size: 15px;
+  }
+
+  .card-body h2 {
+    font-size: 20px;
+  }
+}

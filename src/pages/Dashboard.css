@@ -1,0 +1,660 @@
+/* pages/Dashboard.css */
+
+/* ==========================================
+   Main Layout
+========================================== */
+
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg);
+  transition: background-color 0.3s ease;
+}
+
+.main {
+  flex: 1;
+  padding: 20px 28px 28px 28px;
+  overflow-x: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: var(--bg);
+  min-height: 100vh;
+}
+
+/* When sidebar is collapsed, main content expands */
+.sidebar.collapsed ~ .main {
+  padding-left: 20px;
+}
+
+/* ==========================================
+   Dashboard Cards Grid
+========================================== */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 18px;
+  margin: 20px 0 28px;
+  animation: fadeInUp 0.5s ease;
+}
+
+/* ==========================================
+   Chart Section
+========================================== */
+
+.chart-section {
+  width: 100%;
+  margin-top: 8px;
+  animation: fadeInUp 0.6s ease 0.1s both;
+}
+
+/* ==========================================
+   Shared Card Style
+========================================== */
+
+.section-card {
+  background: var(--surface);
+  border-radius: 18px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 16px var(--shadow-color);
+  transition: all 0.3s ease;
+}
+
+.section-card:hover {
+  box-shadow: 0 8px 30px var(--shadow-color-dark);
+}
+
+/* ==========================================
+   Animations
+========================================== */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* ==========================================
+   Page Header
+========================================== */
+
+.page-header {
+  margin-bottom: 24px;
+}
+
+.page-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.5px;
+}
+
+.page-header p {
+  color: var(--text-muted);
+  font-size: 15px;
+  margin-top: 4px;
+}
+
+/* ==========================================
+   Utilities
+========================================== */
+
+.mt-2 { margin-top: 12px; }
+.mt-3 { margin-top: 18px; }
+.mt-4 { margin-top: 24px; }
+.mb-2 { margin-bottom: 12px; }
+.mb-3 { margin-bottom: 18px; }
+.mb-4 { margin-bottom: 24px; }
+
+.flex { display: flex; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.gap-2 { gap: 12px; }
+.gap-3 { gap: 18px; }
+
+/* ==========================================
+   Analytics Toolbar
+========================================== */
+
+.analytics-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  margin: 18px 0;
+  padding: 20px 24px;
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  box-shadow: 0 4px 16px var(--shadow-color);
+  animation: fadeInUp 0.6s ease 0.1s both;
+  transition: all 0.3s ease;
+}
+
+.analytics-toolbar:hover {
+  box-shadow: 0 8px 30px var(--shadow-color-dark);
+}
+
+.toolbar-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 180px;
+}
+
+.toolbar-group label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.analytics-toolbar select {
+  height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.25s ease;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748b' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 40px;
+}
+
+.analytics-toolbar select:hover {
+  border-color: var(--text-muted);
+  background-color: var(--surface);
+}
+
+.analytics-toolbar select:focus {
+  background-color: var(--surface);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(var(--primary-rgb), 0.10);
+}
+
+/* Dark mode select */
+[data-theme="dark"] .analytics-toolbar select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2394a3b8' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+}
+
+/* ==========================================
+   Analytics Stats
+========================================== */
+
+.analytics-stats {
+  margin: 18px 0;
+}
+
+.analytics-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.analytics-cards .stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  padding: 20px 22px;
+  box-shadow: 0 4px 16px var(--shadow-color);
+  transition: all 0.3s ease;
+  animation: fadeInUp 0.6s ease both;
+}
+
+.analytics-cards .stat-card:nth-child(1) { animation-delay: 0.1s; }
+.analytics-cards .stat-card:nth-child(2) { animation-delay: 0.2s; }
+.analytics-cards .stat-card:nth-child(3) { animation-delay: 0.3s; }
+
+.analytics-cards .stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px var(--shadow-color-dark);
+  border-color: var(--primary);
+}
+
+.analytics-cards .stat-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.analytics-cards .stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 20px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
+}
+
+.analytics-cards .stat-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.analytics-cards .stat-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text);
+  word-break: break-word;
+}
+
+/* ==========================================
+   Responsive - Dashboard
+========================================== */
+
+@media (max-width: 1400px) {
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 1200px) {
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .analytics-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .main {
+    padding: 18px 20px 20px 20px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .analytics-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 18px 20px;
+  }
+
+  .toolbar-group {
+    width: 100%;
+    min-width: 100%;
+  }
+
+  .analytics-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .main {
+    padding: 14px 16px 16px 16px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .page-header h1 {
+    font-size: 24px;
+  }
+
+  .analytics-toolbar {
+    padding: 16px;
+  }
+
+  .analytics-cards .stat-card {
+    padding: 16px 18px;
+  }
+
+  .analytics-cards .stat-value {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .main {
+    padding: 12px 12px 16px 12px;
+  }
+
+  .page-header h1 {
+    font-size: 20px;
+  }
+
+  .analytics-toolbar {
+    padding: 14px;
+  }
+
+  .analytics-cards .stat-card {
+    padding: 14px 16px;
+  }
+}
+
+/* ==========================================
+   Dark Mode Specific Overrides
+========================================== */
+
+[data-theme="dark"] .dashboard {
+  background: var(--bg);
+}
+
+[data-theme="dark"] .main {
+  background: var(--bg);
+}
+
+[data-theme="dark"] .analytics-toolbar {
+  background: var(--surface);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .analytics-toolbar select {
+  background-color: var(--surface-2);
+  border-color: var(--border-color);
+  color: var(--text);
+}
+
+[data-theme="dark"] .analytics-toolbar select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(var(--primary-rgb), 0.15);
+}
+
+[data-theme="dark"] .analytics-cards .stat-card {
+  background: var(--surface);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .analytics-cards .stat-card:hover {
+  border-color: var(--primary);
+  box-shadow: 0 12px 30px var(--shadow-color-dark);
+}
+
+[data-theme="dark"] .section-card {
+  background: var(--surface);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .section-card:hover {
+  box-shadow: 0 8px 30px var(--shadow-color-dark);
+}
+
+/* ==========================================
+   Chart Container Dark Mode
+========================================== */
+
+[data-theme="dark"] .recharts-cartesian-grid-horizontal line,
+[data-theme="dark"] .recharts-cartesian-grid-vertical line {
+  stroke: #334155 !important;
+}
+
+[data-theme="dark"] .recharts-text {
+  fill: #94a3b8 !important;
+}
+
+[data-theme="dark"] .recharts-legend-item-text {
+  color: #94a3b8 !important;
+}
+
+[data-theme="dark"] .recharts-tooltip-wrapper {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f1f5f9 !important;
+}
+
+[data-theme="dark"] .recharts-default-tooltip {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+[data-theme="dark"] .recharts-default-tooltip .recharts-tooltip-label {
+  color: #f1f5f9 !important;
+}
+
+[data-theme="dark"] .recharts-default-tooltip .recharts-tooltip-item {
+  color: #cbd5e1 !important;
+}
+
+/* ==========================================
+   Scrollbar for Dark Mode
+========================================== */
+
+[data-theme="dark"] .main::-webkit-scrollbar {
+  width: 6px;
+}
+
+[data-theme="dark"] .main::-webkit-scrollbar-track {
+  background: #1e293b;
+}
+
+[data-theme="dark"] .main::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 10px;
+}
+
+[data-theme="dark"] .main::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* ==========================================
+   Loading States
+========================================== */
+
+.loading-placeholder {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+  color: var(--text-muted);
+}
+
+.loading-placeholder .spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--border-color);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================
+   Empty States
+========================================== */
+
+.empty-state-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.empty-state-container .empty-icon {
+  font-size: 64px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.empty-state-container h3 {
+  font-size: 20px;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.empty-state-container p {
+  font-size: 14px;
+  color: var(--text-muted);
+  max-width: 400px;
+}
+
+/* ==========================================
+   Card Grid Responsive Fixes
+========================================== */
+
+@media (max-width: 1200px) and (min-width: 901px) {
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) and (min-width: 701px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ==========================================
+   Print Styles
+========================================== */
+
+@media print {
+  .dashboard {
+    background: #fff !important;
+  }
+  
+  .main {
+    padding: 20px !important;
+    background: #fff !important;
+  }
+  
+  .cards {
+    break-inside: avoid;
+  }
+  
+  .section-card {
+    box-shadow: none !important;
+    border: 1px solid #ddd !important;
+  }
+}
+
+/* ==========================================
+   Dark Mode Card Specific
+========================================== */
+
+[data-theme="dark"] .card {
+  background: var(--surface);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .card:hover {
+  border-color: var(--primary);
+  box-shadow: 0 16px 40px var(--shadow-color-dark);
+}
+
+[data-theme="dark"] .card-body h2 {
+  color: var(--text);
+}
+
+[data-theme="dark"] .card-title h3 {
+  color: var(--text);
+}
+
+/* ==========================================
+   Dark Mode Chart Specific
+========================================== */
+
+[data-theme="dark"] .finance-chart {
+  background: var(--surface);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .chart-header h2 {
+  color: var(--text);
+}
+
+[data-theme="dark"] .chart-header p {
+  color: var(--text-muted);
+}
+
+[data-theme="dark"] .chart-badge {
+  background: var(--surface-2);
+  color: var(--primary);
+}
+
+[data-theme="dark"] .recharts-cartesian-axis-tick-value {
+  fill: var(--text-muted) !important;
+}
+
+/* ==========================================
+   Smooth Theme Transition
+========================================== */
+
+.dashboard,
+.main,
+.card,
+.section-card,
+.analytics-toolbar,
+.stat-card {
+  transition: background-color 0.3s ease, 
+              border-color 0.3s ease, 
+              box-shadow 0.3s ease,
+              color 0.3s ease;
+}
+
+/* ==========================================
+   Sidebar Toggle Main Content Adjustment
+========================================== */
+
+/* When sidebar is collapsed, main content gets more space */
+.sidebar.collapsed ~ .main {
+  padding-left: 20px;
+}
+
+@media (min-width: 769px) {
+  .sidebar:not(.collapsed) ~ .main {
+    padding-left: 28px;
+  }
+}
